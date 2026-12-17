@@ -102,3 +102,5 @@ footer{border-top:1px solid var(--line)}
 .vehicle img[src$="/van.webp"]{clip-path:polygon(19.50% 94.44%, 19.50% 67.36%, 21.55% 59.03%, 26.83% 52.08%, 32.70% 38.89%, 39.59% 29.17%, 45.45% 24.31%, 89.30% 23.61%, 91.20% 94.44%)}
 
 .mast nav:not(.languages) a{text-transform:uppercase}
+
+@media(max-width:420px){.mast nav:not(.languages){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}}
