@@ -36,7 +36,7 @@ p{line-height:1.6;color:var(--soft)}
 .hero p{font-size:clamp(1rem,2vw,1.25rem)}
 .vehicle{position:relative;overflow:clip;transform:translate3d(calc(var(--drift,0px) * var(--flow)),0,0)}
 .vehicle img{width:100%;height:auto;filter:drop-shadow(0 15px 18px #020c2b75)}
-.hero .vehicle{max-width:920px;margin:20px auto 0}
+.hero .vehicle{max-width:920px;margin:20px auto 0;transform:translate3d(var(--hero-offset,0px),0,0)}
 .button{display:inline-flex;justify-content:center;align-items:center;gap:12px;padding:13px 20px;border:1px solid #e1edff88;border-radius:8px;font-weight:700;transition:transform .2s,box-shadow .2s}
 .button:not(.primary){background:#071c4d88}
 .button:hover{transform:translateY(-3px);box-shadow:0 7px 25px #61b7ff66}
@@ -86,10 +86,17 @@ summary::-webkit-details-marker{display:none}
 .team li{display:grid;gap:4px}.team a{font-size:.85rem;text-decoration:underline;color:var(--soft)}
 #download{padding-block:45px 60px}
 .download{display:flex;gap:20px;align-items:center;justify-content:space-between}
-.download h2{font-size:clamp(2rem,4.5vw,4rem);margin-bottom:12px}
+.download h2{font-size:clamp(1.6rem,4.2vw,3.7rem);margin:0}
+.download-icon{min-width:54px;min-height:54px;padding:12px;flex:none}
+.download-icon svg{transition:transform .2s}
+.download-icon:hover svg{transform:translateY(3px)}
 footer{border-top:1px solid var(--line)}
 .reveal.is-visible{animation:reveal .64s ease-out both}
 @keyframes reveal{from{opacity:.45;transform:translateY(18px)}to{opacity:1;transform:none}}
-@media(max-width:800px){.shell{width:calc(100% - 38px)}.mast{gap:12px}.workbench{grid-template-columns:1fr}.scene,.needs .scene{grid-template-columns:1fr}.needs .scene-copy,.needs .vehicle{grid-column:auto;grid-row:auto}.scene .vehicle{max-width:700px}.download{align-items:flex-start;flex-direction:column}}
+@media(max-width:800px){.shell{width:calc(100% - 38px)}.mast{gap:12px}.workbench{grid-template-columns:1fr}.scene,.needs .scene{grid-template-columns:1fr}.needs .scene-copy,.needs .vehicle{grid-column:auto;grid-row:auto}.scene .vehicle{max-width:700px}.download{gap:14px}}
 @media(max-width:620px){.mast{flex-wrap:wrap;padding-block:9px;gap:6px 12px}.mast nav:not(.languages){order:3;width:100%;justify-content:space-between;gap:8px}.mast nav a{font-size:.78rem;gap:4px}.mast nav svg{width:14px}.hero-inner{padding-top:54px}.hero h1 strong{font-size:clamp(2.8rem,13.5vw,5.2rem)}.team{gap:16px 20px}}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}.vehicle,.operations details{transform:none!important}.runner{display:none}.reveal.is-visible,header nav a svg{animation:none!important}*,*::before,*::after{transition:none!important}}
+.vehicle img[src$="/semi.webp"]{clip-path:polygon(11.65% 96.09%, 11.65% 61.45%, 12.35% 53.63%, 13.22% 40.50%, 15.04% 32.40%, 16.70% 27.93%, 20.61% 21.79%, 25.74% 17.60%, 26.43% 18.44%, 27.13% 22.63%, 27.30% 15.92%, 95.30% 15.92%, 95.30% 96.93%)}
+.vehicle img[src$="/rigid.webp"]{clip-path:polygon(16.63% 97.14%, 16.63% 57.66%, 17.96% 51.95%, 18.98% 37.66%, 21.43% 29.09%, 28.06% 22.34%, 34.39% 18.96%, 35.82% 24.42%, 36.22% 18.18%, 93.06% 18.18%, 93.06% 97.14%)}
+.vehicle img[src$="/box.webp"]{clip-path:polygon(14.40% 97.26%, 14.78% 71.65%, 15.68% 63.72%, 19.67% 57.32%, 24.81% 49.09%, 31.36% 32.32%, 35.73% 25.61%, 41.52% 23.17%, 43.06% 30.49%, 43.32% 18.29%, 91.77% 18.29%, 91.77% 97.56%)}
+.vehicle img[src$="/van.webp"]{clip-path:polygon(19.50% 94.44%, 19.50% 67.36%, 21.55% 59.03%, 26.83% 52.08%, 32.70% 38.89%, 39.59% 29.17%, 45.45% 24.31%, 89.30% 23.61%, 91.20% 94.44%)}

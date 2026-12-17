@@ -1,6 +1,8 @@
 const preference = matchMedia('(prefers-reduced-motion: reduce)');
 const crossing = document.querySelector('.crossing');
-const vehicles = [...document.querySelectorAll('.vehicle')];
+const hero = document.querySelector('.hero');
+const heroVehicle = hero.querySelector('.vehicle');
+const vehicles = [...document.querySelectorAll('.chapter .vehicle')];
 const activeVehicles = new Set();
 const clamp = value => Math.max(0, Math.min(1, value));
 let frame = 0;
@@ -9,6 +11,8 @@ function renderMotion() {
   frame = 0;
   if (preference.matches) return;
   const viewport = innerHeight;
+  const departure = clamp(scrollY / (viewport * .55));
+  heroVehicle.style.setProperty('--hero-offset', `${-departure * innerWidth}px`);
   const rect = crossing.getBoundingClientRect();
   if (rect.bottom > 0 && rect.top < viewport) {
     const travel = clamp((viewport * .8 - rect.top) / (viewport * .43));
